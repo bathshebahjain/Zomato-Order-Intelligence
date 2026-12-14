@@ -87,3 +87,60 @@ def clean_orders(df):
 
     return df, audit_log
 
+
+def flag_outliers(train, test):
+    train = train.copy()
+    test = test.copy()
+
+    q1 = train["order_value_inr"].quantile(0.25)
+    q3 = train["order_value_inr"].quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower_fence = q1 - 1.5 * iqr
+    upper_fence = q3 + 1.5 * iqr
+
+    train["is_value_outlier"] = (
+        (train["order_value_inr"] < lower_fence)
+        | (train["order_value_inr"] > upper_fence)
+    )
+
+    test["is_value_outlier"] = (
+        (test["order_value_inr"] < lower_fence)
+        | (test["order_value_inr"] > upper_fence)
+    )
+
+    print("Training outliers:", train["is_value_outlier"].sum())
+    print("Testing outliers:", test["is_value_outlier"].sum())
+
+    return train, test
+
+
+def impute_train_test(train, test):
+    train = train.copy()
+    test = test.copy()
+
+    numeric_columns = [
+        "distance_km",
+        "prep_time_min",
+        "rider_load"
+    ]
+
+    for column in numeric_columns:
+        median_value = train[column].median()
+
+        train[column] = train[column].fillna(median_value)
+        test[column] = test[column].fillna(median_value)
+
+    weather_mode = train["weather"].mode()[0]
+
+    train["weather"] = train["weather"].fillna(weather_mode)
+    test["weather"] = test["weather"].fillna(weather_mode)
+
+    assert train.isna().sum().sum() == 0, "Training data has missing values!"
+    assert test.isna().sum().sum() == 0, "Testing data has missing values!"
+
+    return train, test
+
+
+
