@@ -62,7 +62,8 @@ if __name__ == "__main__":
     # Task 5: Outlier detection and imputation
 
     train, test = flag_outliers(train, test)
-
+    train.to_csv("data/train.csv", index=False)
+    test.to_csv("data/test.csv", index=False)
     train, test = impute_train_test(train, test)
 
     train.to_csv("data/train_imputed.csv", index=False)
@@ -362,6 +363,9 @@ with open("reports/partA_data_audit.md", "w", encoding="utf-8") as file:
     file.write("\n## 5. Hypothesis Testing\n\n")
 
     file.write("### 5.1 Clear Weather vs Rain\n\n")
+    file.write("**H0:** Delivery-time distributions are the same for clear and rainy weather.\n\n")
+    file.write("**H1:** Delivery-time distributions differ between clear and rainy weather.\n\n")
+    file.write("**Significance level:** 0.05\n\n")
     file.write("Shapiro-Wilk normality test results:\n\n")
     file.write(f"- Clear weather p-value: {clear_normality.pvalue:.3e}\n")
     file.write(f"- Rain weather p-value: {rain_normality.pvalue:.3e}\n\n")
@@ -381,7 +385,9 @@ with open("reports/partA_data_audit.md", "w", encoding="utf-8") as file:
     file.write("**Type II Error:** Failing to reject a false null hypothesis, missing a real difference in delivery times.\n\n")
 
     file.write("### 5.2 Delivery Time Across Five Cities\n\n")
-
+    file.write("**H0:** Delivery-time distributions are the same across all five cities.\n\n")
+    file.write("**H1:** At least one city has a different delivery-time distribution.\n\n")
+    file.write("**Significance level:** 0.05\n\n")
     file.write("Shapiro-Wilk normality tests were conducted for all five cities. All p-values were below 0.05, indicating non-normal distributions. Therefore, the Kruskal-Wallis test was selected.\n\n")
 
     for city, result in city_normality.items():
@@ -405,7 +411,7 @@ with open("reports/partA_data_audit.md", "w", encoding="utf-8") as file:
 
     file.write("**H0:** Payment mode and order cancellation are independent.\n\n")
     file.write("**H1:** Payment mode and order cancellation are associated.\n\n")
-
+    file.write("**Significance level:** 0.05\n\n")
     file.write(f"Chi-square statistic: {chi2_stat:.4f}\n\n")
     file.write(f"Degrees of freedom: {chi2_dof}\n\n")
     file.write(f"P-value: {chi2_pvalue:.3e}\n\n")
@@ -425,6 +431,7 @@ with open("reports/partA_data_audit.md", "w", encoding="utf-8") as file:
     # Section 5.4: Confidence Interval
     file.write("### 5.4 95% Confidence Interval for Mean Delivery Time\n\n")
 
+    file.write("**Formula:** Mean ± (1.96 × Standard Deviation / √n)\n\n")
     file.write(f"Mean delivery time: {sample_mean:.2f} minutes\n\n")
     file.write(f"95% Confidence Interval: {ci_lower:.2f} to {ci_upper:.2f} minutes\n\n")
 

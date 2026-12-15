@@ -74,6 +74,12 @@ Note: Missing values increased after standardisation because 240 'NA' entries in
 
 ### 5.1 Clear Weather vs Rain
 
+**H0:** Delivery-time distributions are the same for clear and rainy weather.
+
+**H1:** Delivery-time distributions differ between clear and rainy weather.
+
+**Significance level:** 0.05
+
 Shapiro-Wilk normality test results:
 
 - Clear weather p-value: 2.175e-09
@@ -95,6 +101,12 @@ The p-value is below 0.05, so the null hypothesis is rejected. Delivery times di
 **Type II Error:** Failing to reject a false null hypothesis, missing a real difference in delivery times.
 
 ### 5.2 Delivery Time Across Five Cities
+
+**H0:** Delivery-time distributions are the same across all five cities.
+
+**H1:** At least one city has a different delivery-time distribution.
+
+**Significance level:** 0.05
 
 Shapiro-Wilk normality tests were conducted for all five cities. All p-values were below 0.05, indicating non-normal distributions. Therefore, the Kruskal-Wallis test was selected.
 
@@ -125,6 +137,8 @@ Since the p-value is greater than 0.05, we fail to reject the null hypothesis. T
 
 **H1:** Payment mode and order cancellation are associated.
 
+**Significance level:** 0.05
+
 Chi-square statistic: 182.2249
 
 Degrees of freedom: 3
@@ -154,6 +168,8 @@ Since the p-value is below 0.05, we reject H0. Payment mode and cancellation are
 **Business interpretation:** Payment mode may be related to cancellation behaviour. However, association does not prove causation.
 
 ### 5.4 95% Confidence Interval for Mean Delivery Time
+
+**Formula:** Mean ± (1.96 × Standard Deviation / √n)
 
 Mean delivery time: 53.92 minutes
 
