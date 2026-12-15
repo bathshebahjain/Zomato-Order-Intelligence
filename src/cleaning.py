@@ -45,7 +45,7 @@ def clean_orders(df):
 
     df["city"] = df["city"].str.title()
     df["city"] = df["city"].replace({"Bangalore": "Bengaluru"})
-
+    
     df["weather"] = df["weather"].replace("NA", np.nan)
     record_step("Step 2: Standardise text fields")
 
@@ -81,8 +81,10 @@ def clean_orders(df):
     record_step("Step 3: Correct data types")
 
     # Step 4: Remove impossible values
+   
     df = df[df["items"] != 0]
     df = df[df["distance_km"].isna() | (df["distance_km"] > 0)]
+   
     record_step("Step 4: Remove impossible values")
 
     return df, audit_log
@@ -141,6 +143,38 @@ def impute_train_test(train, test):
     assert test.isna().sum().sum() == 0, "Testing data has missing values!"
 
     return train, test
+
+
+def merge_training_data(train):
+    train = train.copy()
+
+    restaurants = pd.read_csv("data/restaurants.csv")
+    customers = pd.read_csv("data/customers.csv")
+
+    customers = customers.drop(columns=["city"])
+
+    merged = train.merge(
+        restaurants,
+        on="restaurant_id",
+        how="left",
+        indicator="_merge_restaurant"
+    )
+
+    merged = merged.merge(
+        customers,
+        on="customer_id",
+        how="left",
+        indicator="_merge_customer"
+    )
+
+    assert (merged["_merge_restaurant"] != "left_only").all()
+    assert (merged["_merge_customer"] != "left_only").all()
+
+    print("Restaurant merge completed!")
+    print("Customer merge completed!")
+
+    return merged
+
 
 
 
