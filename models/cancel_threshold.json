@@ -1,0 +1,7 @@
+{
+    "selected_model": "Default Logistic Regression",
+    "threshold": 0.1,
+    "selection_method": "Minimum business cost on training out-of-fold predictions",
+    "false_negative_cost_inr": 120,
+    "false_positive_cost_inr": 15
+}

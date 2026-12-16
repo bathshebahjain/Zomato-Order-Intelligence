@@ -1,0 +1,28 @@
+{
+    "model_name": "XGBoost ETA Regression",
+    "selected_experiment": "XGB_012",
+    "target": "delivery_time_min",
+    "validation_rmse": 7.307587106233188,
+    "test_rmse": 7.414929675889629,
+    "test_mae": 5.720888614654541,
+    "test_r2": 0.7472530603408813,
+    "training_data_sha256": "36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef",
+    "features": [
+        "distance_km",
+        "order_value_inr",
+        "items",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos",
+        "peak_hour",
+        "restaurant_frequency",
+        "distance_rain_interaction",
+        "city",
+        "weather",
+        "payment_mode",
+        "promo_used",
+        "cuisine",
+        "distance_band"
+    ]
+}
