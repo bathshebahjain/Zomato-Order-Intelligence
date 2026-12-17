@@ -272,6 +272,10 @@ final_row = {
     "notes": "Final selected model; test evaluated once"
 }
 
+# Remove any previous FINAL row before adding the latest one
+log = log[log["run_id"] != "FINAL"].copy()
+
+# Add exactly one final evaluation row
 updated_log = pd.concat(
     [log, pd.DataFrame([final_row])],
     ignore_index=True
@@ -289,7 +293,7 @@ print("Missing-distance orders:", len(missing_group))
 Path("models").mkdir(exist_ok=True)
 
 # Save trained pipeline
-joblib.dump(final_model, "models/eta_model.joblib")
+joblib.dump(final_model, "models/eta_pipeline.joblib")
 
 # Create metadata
 metadata = {
@@ -308,11 +312,11 @@ with open("models/eta_model_metadata.json", "w") as f:
     json.dump(metadata, f, indent=4)
 
 # Verify the saved model can be loaded
-loaded_model = joblib.load("models/eta_model.joblib")
+loaded_model = joblib.load("models/eta_pipeline.joblib")
 sample_predictions = loaded_model.predict(test.head(5))
 
 print("\nTask 8: Model Packaging")
-print("Saved model: models/eta_model.joblib")
+print("Saved model: models/eta_pipeline.joblib")
 print("Metadata: models/eta_model_metadata.json")
 print("Loaded model successfully!")
 print("Sample predictions:", sample_predictions)

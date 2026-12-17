@@ -233,3 +233,15 @@ For all three orders, the base value plus the sum of SHAP contributions was comp
 ### Business Interpretation
 
 The explanations show how individual order characteristics influence the model's cancellation-risk score. Operations teams can use these explanations to understand why an order receives a higher or lower risk score and prioritise appropriate confirmation actions. SHAP contributions describe the model's predictions and do not establish causation.
+
+## Task 16: Model Packaging
+
+The final cancellation-risk model was packaged as a complete pipeline and saved as `models/cancel_pipeline.joblib`.
+
+The selected cancellation threshold was saved separately in `models/cancel_threshold.json` to support consistent prediction decisions.
+
+- Model file: `models/cancel_pipeline.joblib`
+- Model size: 483 KB
+- Threshold file: `models/cancel_threshold.json`
+
+The packaged model and threshold file were successfully created and are available for reuse.
