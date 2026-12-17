@@ -14,6 +14,7 @@ The four behavioural variables were standardised before K-Means. K-Means used 10
 |   7 |                      667.213 |     0.028165 |
 
 Selected K: **3**, based on the highest Dunn index; the WCSS elbow was also reviewed.
+The WCSS decreases sharply from 3587.04 at K=2 to 900.64 at K=3, followed by much smaller reductions for higher values of K. This indicates an elbow around K=3 and supports the selection of three clusters.
 
 ## Task 2: Segment profiles and PCA
 

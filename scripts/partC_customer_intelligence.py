@@ -898,7 +898,7 @@ def recommend_for_user(user_id, top_n=5):
     # Ties are broken by smaller restaurant_id.
 
     predictions.sort(
-        key=lambda x: (-x[1], x[0])
+       key=lambda x: (-round(x[1], 6), x[0])
     )
 
     return predictions[:top_n]
