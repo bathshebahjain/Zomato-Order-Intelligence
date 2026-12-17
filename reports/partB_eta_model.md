@@ -130,3 +130,13 @@ Distance bands use short (<=3 km), medium (>3 to 7 km), and long (>7 km). Orders
 | distance missing |       91 | 15.2322 |          0.3525 |        15.3124 |
 
 Distance bands use short (<=3 km), medium (>3 to 7 km), and long (>7 km). Orders with missing distance are reported separately and excluded from the three distance bands.
+
+### Task 6 – Hyperparameter Tuning and Experiment Tracking
+
+Hyperparameter tuning was performed using Ridge Regression and XGBoost models. Eight Ridge configurations and twenty randomly sampled XGBoost configurations were evaluated. Cross-validation RMSE and validation RMSE were used to compare model performance, while the test dataset was kept separate during tuning.
+
+The best-performing configuration was XGBoost experiment XGB_012, with a cross-validation RMSE of 7.4808 and validation RMSE of 7.3076.
+
+The selected parameters were 150 estimators, maximum depth of 4, learning rate of 0.1, subsample of 1.0, column subsampling of 1.0, minimum child weight of 1 and regularisation value of 5.
+
+All experiment results were saved in `experiments/experiment_log.csv` for tracking and comparison. The selected model was subsequently evaluated on the test dataset.

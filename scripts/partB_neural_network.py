@@ -15,6 +15,7 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import TensorDataset, DataLoader
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import average_precision_score
+from sklearn.preprocessing import StandardScaler
 
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[1]))
@@ -61,22 +62,32 @@ categorical_features = [
 ]
 
 
-# 5. Recreate the Stage 2 preprocessing
-tree_preprocessor = ColumnTransformer(
-    transformers=[
-        ("numeric", SimpleImputer(strategy="median"), numeric_features),
-        ("categorical", Pipeline([
-            ("imputer", SimpleImputer(strategy="most_frequent")),
-            ("encoder", OneHotEncoder(handle_unknown="ignore"))
-        ]), categorical_features)
-    ]
-)
 
-# Fit only on training data
-X_train_processed = tree_preprocessor.fit_transform(X_train)
-X_test_processed = tree_preprocessor.transform(X_test)
+# 5. Recreate the exact Stage 2 preprocessing
 
-# Convert sparse arrays into dense NumPy arrays
+numeric_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+
+categorical_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(
+        drop="first",
+        handle_unknown="ignore"
+    ))
+])
+
+task12_preprocessor = ColumnTransformer([
+    ("numeric", numeric_pipeline, numeric_features),
+    ("categorical", categorical_pipeline, categorical_features)
+])
+
+# Fit preprocessing on training data only
+X_train_processed = task12_preprocessor.fit_transform(X_train)
+X_test_processed = task12_preprocessor.transform(X_test)
+
+# Convert sparse output into dense NumPy arrays
 if hasattr(X_train_processed, "toarray"):
     X_train_processed = X_train_processed.toarray()
 
@@ -91,6 +102,7 @@ input_features = X_train_dense.shape[1]
 print("Training data shape:", X_train_dense.shape)
 print("Testing data shape:", X_test_dense.shape)
 print("Number of input features:", input_features)
+
 
 
 # 6. Define the neural network
@@ -407,3 +419,355 @@ print(epoch_table.to_string(index=False))
 print("\nTask 20 checkpoint reload assertion passed!")
 
 
+
+# ============================================================
+# TASK 21: FINAL TEST-SET COMPARISON AND MODEL RECOMMENDATION
+# ============================================================
+
+import json
+import joblib
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    average_precision_score,
+    precision_score,
+    recall_score,
+    confusion_matrix
+)
+
+from src.pipeline_features import FeatureBuilder
+
+
+# ------------------------------------------------------------
+# 1. Calculate neural-network validation probabilities
+# ------------------------------------------------------------
+
+model.eval()
+
+with torch.no_grad():
+    val_logits = model(X_val_tensor).cpu().numpy().ravel()
+
+val_probabilities = 1 / (1 + np.exp(-val_logits))
+
+
+# ------------------------------------------------------------
+# 2. Select neural-network threshold using validation data
+#    Never use the test set for threshold selection
+# ------------------------------------------------------------
+
+FALSE_NEGATIVE_COST = 120
+FALSE_POSITIVE_COST = 15
+
+thresholds = np.round(
+    np.arange(0.05, 0.951, 0.01), 2
+)
+
+validation_costs = []
+
+for threshold in thresholds:
+
+    val_predictions = (
+        val_probabilities >= threshold
+    ).astype(int)
+
+    tn, fp, fn, tp = confusion_matrix(
+        y_val_nn,
+        val_predictions,
+        labels=[0, 1]
+    ).ravel()
+
+    cost = (
+        FALSE_NEGATIVE_COST * fn
+        + FALSE_POSITIVE_COST * fp
+    )
+
+    cost_per_1000 = (
+        cost / len(y_val_nn)
+    ) * 1000
+
+    validation_costs.append(cost_per_1000)
+
+
+best_index = int(np.argmin(validation_costs))
+mlp_threshold = float(thresholds[best_index])
+
+print("\nTask 21: Neural Network Threshold")
+print("Selected validation threshold:", mlp_threshold)
+print(
+    "Validation cost per 1,000 orders:",
+    round(validation_costs[best_index], 2)
+)
+
+
+# ------------------------------------------------------------
+# 3. Prepare the best Stage 2 model:
+#    Default Logistic Regression
+# ------------------------------------------------------------
+
+numeric_features = [
+    "distance_km",
+    "order_value_inr",
+    "items",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "peak_hour",
+    "restaurant_frequency",
+    "distance_rain_interaction"
+]
+
+categorical_features = [
+    "city",
+    "weather",
+    "payment_mode",
+    "promo_used",
+    "cuisine",
+    "distance_band"
+]
+
+numeric_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+
+categorical_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(
+        drop="first",
+        handle_unknown="ignore"
+    ))
+])
+
+logistic_preprocessor = ColumnTransformer([
+    ("numeric", numeric_pipeline, numeric_features),
+    ("categorical", categorical_pipeline, categorical_features)
+])
+
+stage2_model = Pipeline([
+    ("features", FeatureBuilder()),
+    ("preprocessor", logistic_preprocessor),
+    ("classifier", LogisticRegression(
+        max_iter=2000,
+        random_state=42
+    ))
+])
+
+# Fit using training data only
+X_train_raw = train.drop(columns=["cancelled"])
+X_test_raw = test.drop(columns=["cancelled"])
+
+stage2_model.fit(X_train_raw, y_train)
+
+
+# ------------------------------------------------------------
+# 4. Load the Stage 2 selected threshold
+# ------------------------------------------------------------
+
+with open(
+    "models/cancel_threshold.json",
+    "r",
+    encoding="utf-8"
+) as file:
+    threshold_info = json.load(file)
+
+stage2_threshold = float(threshold_info["threshold"])
+
+print("\nStage 2 Logistic Regression Threshold:")
+print(stage2_threshold)
+
+
+# ------------------------------------------------------------
+# 5. Generate predictions on the SAME untouched test set
+# ------------------------------------------------------------
+
+with torch.no_grad():
+    mlp_test_logits = model(
+        torch.tensor(X_test_dense, dtype=torch.float32)
+    ).cpu().numpy().ravel()
+
+mlp_test_probabilities = (
+    1 / (1 + np.exp(-mlp_test_logits))
+)
+
+logistic_test_probabilities = (
+    stage2_model.predict_proba(X_test_raw)[:, 1]
+)
+
+
+# ------------------------------------------------------------
+# 6. Calculate all four required metrics
+# ------------------------------------------------------------
+
+def calculate_metrics(
+    actual,
+    probabilities,
+    threshold
+):
+
+    predictions = (
+        probabilities >= threshold
+    ).astype(int)
+
+    tn, fp, fn, tp = confusion_matrix(
+        actual,
+        predictions,
+        labels=[0, 1]
+    ).ravel()
+
+    pr_auc = average_precision_score(
+        actual,
+        probabilities
+    )
+
+    precision = precision_score(
+        actual,
+        predictions,
+        zero_division=0
+    )
+
+    recall = recall_score(
+        actual,
+        predictions,
+        zero_division=0
+    )
+
+    total_cost = (
+        FALSE_NEGATIVE_COST * fn
+        + FALSE_POSITIVE_COST * fp
+    )
+
+    cost_per_1000 = (
+        total_cost / len(actual)
+    ) * 1000
+
+    return {
+        "PR-AUC": pr_auc,
+        "Recall": recall,
+        "Precision": precision,
+        "Cost per 1000 (INR)": cost_per_1000,
+        "Threshold": threshold,
+        "TN": tn,
+        "FP": fp,
+        "FN": fn,
+        "TP": tp
+    }
+
+
+mlp_results = calculate_metrics(
+    y_test,
+    mlp_test_probabilities,
+    mlp_threshold
+)
+
+logistic_results = calculate_metrics(
+    y_test,
+    logistic_test_probabilities,
+    stage2_threshold
+)
+
+
+# ------------------------------------------------------------
+# 7. Display comparison table
+# ------------------------------------------------------------
+
+comparison = pd.DataFrame([
+    {
+        "Model": "Neural Network",
+        **mlp_results
+    },
+    {
+        "Model": "Stage 2 Logistic Regression",
+        **logistic_results
+    }
+])
+
+print("\nTASK 21: FINAL MODEL COMPARISON")
+print(comparison.round(4).to_string(index=False))
+
+
+# ------------------------------------------------------------
+# 8. Save the comparison and final report
+# ------------------------------------------------------------
+
+Path("reports").mkdir(parents=True, exist_ok=True)
+
+comparison.to_csv(
+    "reports/task21_model_comparison.csv",
+    index=False
+)
+
+epoch_table = pd.DataFrame(epoch_records)
+
+report_path = Path(
+    "reports/partB_neural_challenger.md"
+)
+
+with open(
+    report_path,
+    "w",
+    encoding="utf-8"
+) as file:
+
+    file.write("# Part B - Neural Network Challenger\n\n")
+
+    file.write("## Task 20: Epoch Performance\n\n")
+    file.write(epoch_table.round(6).to_markdown(index=False))
+
+    file.write("\n\n## Task 21: Final Model Comparison\n\n")
+
+    file.write(
+        "Both models were evaluated on the same untouched test set. "
+        "The neural-network threshold was selected using validation "
+        "data. The Logistic Regression threshold was selected using "
+        "Stage 2 training out-of-fold predictions.\n\n"
+    )
+
+    file.write(comparison.round(4).to_markdown(index=False))
+
+    # Recommendation based on the actual measured results
+    if (
+        mlp_results["PR-AUC"] > logistic_results["PR-AUC"]
+        and mlp_results["Cost per 1000 (INR)"]
+        < logistic_results["Cost per 1000 (INR)"]
+    ):
+        recommendation = (
+            "The neural network is the stronger candidate because "
+            "it achieved higher PR-AUC and lower operating cost. "
+            "However, the Stage 2 Logistic Regression remains easier "
+            "to interpret and explain. The final serving choice "
+            "should consider the operational value of the neural "
+            "network's performance improvement."
+        )
+
+    elif (
+        logistic_results["PR-AUC"] >= mlp_results["PR-AUC"]
+        and logistic_results["Cost per 1000 (INR)"]
+        <= mlp_results["Cost per 1000 (INR)"]
+    ):
+        recommendation = (
+            "Stage 2 Logistic Regression is recommended for serving "
+            "because it achieved at least as strong PR-AUC and lower "
+            "or equal operating cost. It is also easier to interpret "
+            "and explain to operations teams. The neural network "
+            "does not demonstrate enough measured benefit to justify "
+            "additional deployment complexity."
+        )
+
+    else:
+        recommendation = (
+            "The results show a trade-off between predictive ranking "
+            "and operating cost. Compare the four reported metrics "
+            "before deployment. Logistic Regression offers easier "
+            "interpretability, while the neural network may offer "
+            "different cancellation detection performance. Select "
+            "the model that best balances recall, precision and "
+            "the INR cost for the business."
+        )
+
+    file.write("\n\n## Model Recommendation\n\n")
+    file.write(recommendation)
+
+print("\nTask 21 comparison saved successfully!")
+print("Report:", report_path)
+print("Comparison: reports/task21_model_comparison.csv")

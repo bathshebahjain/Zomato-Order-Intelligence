@@ -927,6 +927,15 @@ print(
 
 # Fit the selected model on the full training dataset
 selected_model.fit(train, y_train)
+import joblib
+os.makedirs("models", exist_ok=True)
+
+joblib.dump(
+    selected_model,
+    "models/cancel_logistic_pipeline.joblib"
+)
+
+print("Selected Logistic Regression model saved successfully!")
 
 # Generate probabilities for the untouched test dataset
 test_probabilities = selected_model.predict_proba(test)[:, 1]

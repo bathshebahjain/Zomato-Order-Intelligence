@@ -188,6 +188,91 @@ for i, order_index in enumerate(selected_indices):
             f'({direction} cancellation risk)'
         )
 
+# TASK 15: Save SHAP visualisations
+
+import matplotlib.pyplot as plt
+
+# Create the reports folder
+Path("reports").mkdir(parents=True, exist_ok=True)
+
+# Convert processed test features to dense format for plotting
+if hasattr(X_test_processed, "toarray"):
+    plot_features = X_test_processed.toarray()
+else:
+    plot_features = np.asarray(X_test_processed)
+
+# 1. Global SHAP summary plot
+plt.figure()
+shap.summary_plot(
+    global_shap_values,
+    plot_features,
+    feature_names=feature_names,
+    max_display=15,
+    show=False
+)
+plt.tight_layout()
+plt.savefig(
+    "reports/shap_summary.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+plt.close()
+
+# 2. Global SHAP feature importance bar plot
+plt.figure()
+shap.summary_plot(
+    global_shap_values,
+    plot_features,
+    feature_names=feature_names,
+    plot_type="bar",
+    max_display=15,
+    show=False
+)
+plt.tight_layout()
+plt.savefig(
+    "reports/shap_feature_importance.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+plt.close()
+
+# 3. Individual waterfall plots for three selected orders
+for i, order_index in enumerate(selected_indices):
+
+    order_features = plot_features[order_index]
+
+    explanation = shap.Explanation(
+        values=shap_values[i],
+        base_values=base_value,
+        data=order_features,
+        feature_names=feature_names
+    )
+
+    plt.figure()
+    shap.plots.waterfall(
+        explanation,
+        max_display=10,
+        show=False
+    )
+
+    plt.tight_layout()
+
+    plot_names = [
+        "highest_risk",
+        "median_risk",
+        "lowest_risk"
+    ]
+
+    plt.savefig(
+        f"reports/shap_waterfall_{plot_names[i]}.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+    plt.close()
+
+print("\nTask 15: SHAP visualisations saved successfully!")
+
+
 
 # TASK 16: Save the complete cancellation-risk pipeline
 
