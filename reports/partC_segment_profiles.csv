@@ -1,0 +1,4 @@
+segment,business_name,customer_count,monthly_orders,avg_order_value_inr,promo_share,late_night_share,recommended_action
+0,Late-night customers,338,5.0759763313609465,647.2679289940828,0.1501183431952663,0.4015976331360947,Promote late-night menus and reliable delivery.
+1,Everyday value customers,842,3.063040380047506,280.61847980997624,0.10084323040380049,0.05445368171021379,Offer value combos and convenient repeat ordering.
+2,High-value regulars,620,9.007887096774192,421.3138064516129,0.45079032258064516,0.09741935483870968,Reward loyalty with points and priority offers.
