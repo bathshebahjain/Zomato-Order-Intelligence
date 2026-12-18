@@ -1,0 +1,65 @@
+method,question,expected_doc_id,expected_rank,hit_at_3,reciprocal_rank,top_3
+Dense,"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,3,1,0.3333333333333333,ZPOL-RP-09 | ZPOL-PR-02 | ZPOL-RF-01
+Dense,How long until my cancelled order's money comes back?,ZPOL-RF-02,1,1,1.0,ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-PY-01
+Dense,"The restaurant already started cooking and I cancelled, what do I get back?",ZPOL-RF-03,2,1,0.5,ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-RP-07
+Dense,"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,6,0,0.16666666666666666,ZPOL-QL-01 | ZPOL-RF-03 | ZPOL-RF-02
+Dense,The delivery partner is not picking up calls,ZPOL-DL-02,5,0,0.2,ZPOL-SF-01 | ZPOL-PY-02 | ZPOL-SF-02
+Dense,UPI debited my bank but there is no order in the app,ZPOL-PY-01,1,1,1.0,ZPOL-PY-01 | ZPOL-PY-02 | ZPOL-RF-02
+Dense,"Can I pay cash for a 4,500 rupee party order?",ZPOL-PY-02,1,1,1.0,ZPOL-PY-02 | ZPOL-PY-01 | ZPOL-RP-09
+Dense,I want all my personal data erased,ZPOL-AC-01,1,1,1.0,ZPOL-AC-01 | ZPOL-RP-07 | ZPOL-AC-02
+Dense,How can I change the mobile number linked to my profile?,ZPOL-AC-02,1,1,1.0,ZPOL-AC-02 | ZPOL-SF-02 | ZPOL-DL-02
+Dense,"The dal was spoiled, until when can I complain?",ZPOL-QL-01,1,1,1.0,ZPOL-QL-01 | ZPOL-RF-03 | ZPOL-RF-02
+Dense,"I am allergic to peanuts, can the kitchen be told?",ZPOL-QL-02,1,1,1.0,ZPOL-QL-02 | ZPOL-QL-01 | ZPOL-RF-03
+Dense,"I have two coupon codes, can both be applied to one order?",ZPOL-PR-01,1,1,1.0,ZPOL-PR-01 | ZPOL-GC-04 | ZPOL-PY-02
+Dense,What does ZPOL-GC-04 say?,ZPOL-GC-04,2,1,0.5,ZPOL-DL-01 | ZPOL-GC-04 | ZPOL-SF-02
+Dense,Which form is used for ZF-330 disputes?,ZPOL-RP-07,1,1,1.0,ZPOL-RP-07 | ZPOL-AC-01 | ZPOL-RF-03
+Dense,On which weekday do partners receive payouts?,ZPOL-RP-09,1,1,1.0,ZPOL-RP-09 | ZPOL-RP-07 | ZPOL-RF-02
+Dense,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,ZPOL-PR-02,1,1,1.0,ZPOL-PR-02 | ZPOL-PY-02 | ZPOL-RP-09
+BM25,"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,8,0,0.125,ZPOL-RP-09 | ZPOL-PR-02 | ZPOL-QL-02
+BM25,How long until my cancelled order's money comes back?,ZPOL-RF-02,3,1,0.3333333333333333,ZPOL-PY-01 | ZPOL-RF-03 | ZPOL-RF-02
+BM25,"The restaurant already started cooking and I cancelled, what do I get back?",ZPOL-RF-03,1,1,1.0,ZPOL-RF-03 | ZPOL-PR-02 | ZPOL-RF-02
+BM25,"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,1,1,1.0,ZPOL-DL-01 | ZPOL-PR-02 | ZPOL-QL-01
+BM25,The delivery partner is not picking up calls,ZPOL-DL-02,11,0,0.09090909090909091,ZPOL-PY-02 | ZPOL-PY-01 | ZPOL-PR-01
+BM25,UPI debited my bank but there is no order in the app,ZPOL-PY-01,1,1,1.0,ZPOL-PY-01 | ZPOL-RF-01 | ZPOL-RF-02
+BM25,"Can I pay cash for a 4,500 rupee party order?",ZPOL-PY-02,2,1,0.5,ZPOL-PR-01 | ZPOL-PY-02 | ZPOL-GC-04
+BM25,I want all my personal data erased,ZPOL-AC-01,11,0,0.09090909090909091,ZPOL-RP-09 | ZPOL-RP-07 | ZPOL-GC-04
+BM25,How can I change the mobile number linked to my profile?,ZPOL-AC-02,1,1,1.0,ZPOL-AC-02 | ZPOL-PR-01 | ZPOL-QL-02
+BM25,"The dal was spoiled, until when can I complain?",ZPOL-QL-01,15,0,0.06666666666666667,ZPOL-PY-01 | ZPOL-RF-01 | ZPOL-QL-02
+BM25,"I am allergic to peanuts, can the kitchen be told?",ZPOL-QL-02,2,1,0.5,ZPOL-PR-01 | ZPOL-QL-02 | ZPOL-DL-02
+BM25,"I have two coupon codes, can both be applied to one order?",ZPOL-PR-01,1,1,1.0,ZPOL-PR-01 | ZPOL-AC-02 | ZPOL-QL-02
+BM25,What does ZPOL-GC-04 say?,ZPOL-GC-04,1,1,1.0,ZPOL-GC-04 | ZPOL-PY-02 | ZPOL-RP-09
+BM25,Which form is used for ZF-330 disputes?,ZPOL-RP-07,1,1,1.0,ZPOL-RP-07 | ZPOL-PY-02 | ZPOL-SF-02
+BM25,On which weekday do partners receive payouts?,ZPOL-RP-09,2,1,0.5,ZPOL-PY-02 | ZPOL-RP-09 | ZPOL-RP-07
+BM25,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,ZPOL-PR-02,1,1,1.0,ZPOL-PR-02 | ZPOL-PY-02 | ZPOL-PY-01
+Hybrid_RRF,"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,4,0,0.25,ZPOL-RP-09 | ZPOL-PR-02 | ZPOL-QL-02
+Hybrid_RRF,How long until my cancelled order's money comes back?,ZPOL-RF-02,1,1,1.0,ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-RF-03
+Hybrid_RRF,"The restaurant already started cooking and I cancelled, what do I get back?",ZPOL-RF-03,1,1,1.0,ZPOL-RF-03 | ZPOL-RF-02 | ZPOL-PR-02
+Hybrid_RRF,"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,3,1,0.3333333333333333,ZPOL-QL-01 | ZPOL-RF-03 | ZPOL-DL-01
+Hybrid_RRF,The delivery partner is not picking up calls,ZPOL-DL-02,9,0,0.1111111111111111,ZPOL-PY-02 | ZPOL-SF-01 | ZPOL-QL-01
+Hybrid_RRF,UPI debited my bank but there is no order in the app,ZPOL-PY-01,1,1,1.0,ZPOL-PY-01 | ZPOL-RF-02 | ZPOL-RF-01
+Hybrid_RRF,"Can I pay cash for a 4,500 rupee party order?",ZPOL-PY-02,1,1,1.0,ZPOL-PY-02 | ZPOL-PR-01 | ZPOL-GC-04
+Hybrid_RRF,I want all my personal data erased,ZPOL-AC-01,6,0,0.16666666666666666,ZPOL-RP-07 | ZPOL-GC-04 | ZPOL-AC-02
+Hybrid_RRF,How can I change the mobile number linked to my profile?,ZPOL-AC-02,1,1,1.0,ZPOL-AC-02 | ZPOL-PR-01 | ZPOL-DL-02
+Hybrid_RRF,"The dal was spoiled, until when can I complain?",ZPOL-QL-01,7,0,0.14285714285714285,ZPOL-RF-01 | ZPOL-QL-02 | ZPOL-RF-02
+Hybrid_RRF,"I am allergic to peanuts, can the kitchen be told?",ZPOL-QL-02,1,1,1.0,ZPOL-QL-02 | ZPOL-QL-01 | ZPOL-RF-02
+Hybrid_RRF,"I have two coupon codes, can both be applied to one order?",ZPOL-PR-01,1,1,1.0,ZPOL-PR-01 | ZPOL-GC-04 | ZPOL-QL-02
+Hybrid_RRF,What does ZPOL-GC-04 say?,ZPOL-GC-04,1,1,1.0,ZPOL-GC-04 | ZPOL-PR-01 | ZPOL-PY-02
+Hybrid_RRF,Which form is used for ZF-330 disputes?,ZPOL-RP-07,1,1,1.0,ZPOL-RP-07 | ZPOL-RF-01 | ZPOL-AC-01
+Hybrid_RRF,On which weekday do partners receive payouts?,ZPOL-RP-09,1,1,1.0,ZPOL-RP-09 | ZPOL-RP-07 | ZPOL-PY-02
+Hybrid_RRF,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,ZPOL-PR-02,1,1,1.0,ZPOL-PR-02 | ZPOL-PY-02 | ZPOL-RF-02
+Hybrid_CrossEncoder,"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,7,0,0.14285714285714285,ZPOL-RP-09 | ZPOL-RF-02 | ZPOL-RF-03
+Hybrid_CrossEncoder,How long until my cancelled order's money comes back?,ZPOL-RF-02,1,1,1.0,ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-RF-03
+Hybrid_CrossEncoder,"The restaurant already started cooking and I cancelled, what do I get back?",ZPOL-RF-03,2,1,0.5,ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-RP-07
+Hybrid_CrossEncoder,"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,1,1,1.0,ZPOL-DL-01 | ZPOL-QL-01 | ZPOL-RF-01
+Hybrid_CrossEncoder,The delivery partner is not picking up calls,ZPOL-DL-02,8,0,0.125,ZPOL-PY-02 | ZPOL-SF-01 | ZPOL-SF-02
+Hybrid_CrossEncoder,UPI debited my bank but there is no order in the app,ZPOL-PY-01,1,1,1.0,ZPOL-PY-01 | ZPOL-PY-02 | ZPOL-RF-01
+Hybrid_CrossEncoder,"Can I pay cash for a 4,500 rupee party order?",ZPOL-PY-02,1,1,1.0,ZPOL-PY-02 | ZPOL-PY-01 | ZPOL-RF-02
+Hybrid_CrossEncoder,I want all my personal data erased,ZPOL-AC-01,1,1,1.0,ZPOL-AC-01 | ZPOL-PY-01 | ZPOL-RF-02
+Hybrid_CrossEncoder,How can I change the mobile number linked to my profile?,ZPOL-AC-02,1,1,1.0,ZPOL-AC-02 | ZPOL-PR-01 | ZPOL-PY-01
+Hybrid_CrossEncoder,"The dal was spoiled, until when can I complain?",ZPOL-QL-01,1,1,1.0,ZPOL-QL-01 | ZPOL-RF-02 | ZPOL-RP-07
+Hybrid_CrossEncoder,"I am allergic to peanuts, can the kitchen be told?",ZPOL-QL-02,1,1,1.0,ZPOL-QL-02 | ZPOL-QL-01 | ZPOL-SF-02
+Hybrid_CrossEncoder,"I have two coupon codes, can both be applied to one order?",ZPOL-PR-01,1,1,1.0,ZPOL-PR-01 | ZPOL-PY-02 | ZPOL-RF-03
+Hybrid_CrossEncoder,What does ZPOL-GC-04 say?,ZPOL-GC-04,1,1,1.0,ZPOL-GC-04 | ZPOL-RF-03 | ZPOL-DL-02
+Hybrid_CrossEncoder,Which form is used for ZF-330 disputes?,ZPOL-RP-07,1,1,1.0,ZPOL-RP-07 | ZPOL-RF-03 | ZPOL-RF-01
+Hybrid_CrossEncoder,On which weekday do partners receive payouts?,ZPOL-RP-09,1,1,1.0,ZPOL-RP-09 | ZPOL-RP-07 | ZPOL-SF-02
+Hybrid_CrossEncoder,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,ZPOL-PR-02,1,1,1.0,ZPOL-PR-02 | ZPOL-PY-02 | ZPOL-RP-09

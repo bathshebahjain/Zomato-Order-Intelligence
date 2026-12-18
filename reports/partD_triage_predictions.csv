@@ -1,0 +1,735 @@
+ticket_id,method,actual,predicted,valid,response,error
+111,zero_shot,account,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+420,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+566,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+78,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+182,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+285,zero_shot,account,account,True,"{
+  ""category"": ""account""
+}",
+11,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+470,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+79,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+350,zero_shot,account,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+56,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+119,zero_shot,account,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+110,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+589,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+370,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+235,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+31,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+213,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+185,zero_shot,payment_failure,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+87,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+3,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+588,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+536,zero_shot,account,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+597,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+369,zero_shot,delivery_delay,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+540,zero_shot,account,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+73,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+136,zero_shot,payment_failure,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+557,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+438,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+596,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+164,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+83,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+258,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+193,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+454,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+133,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+516,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+442,zero_shot,account,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+276,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+365,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+30,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+507,zero_shot,payment_failure,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+571,zero_shot,payment_failure,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+25,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+183,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+474,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+105,zero_shot,account,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+64,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+491,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+246,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+249,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+102,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+556,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+592,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+357,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+210,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+166,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+138,zero_shot,account,account,True,"{
+  ""category"": ""account""
+}",
+196,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+77,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+177,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+330,zero_shot,refund,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+537,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+549,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+71,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+562,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+590,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+82,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+317,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+305,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+7,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+424,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+375,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+430,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+538,zero_shot,account,account,True,"{
+  ""category"": ""account""
+}",
+313,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+239,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+560,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+433,zero_shot,payment_failure,payment_failure,True,"{
+  ""category"": ""payment_failure""
+}",
+287,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+427,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+599,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+362,zero_shot,account,account,True,"{
+  ""category"": ""account""
+}",
+74,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+40,zero_shot,account,account,True,"{
+  ""category"": ""account""
+}",
+156,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+219,zero_shot,payment_failure,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+371,zero_shot,payment_failure,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+211,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+236,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+547,zero_shot,account,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+61,zero_shot,payment_failure,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+301,zero_shot,payment_failure,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+260,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+281,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+229,zero_shot,wrong_item,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+12,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+413,zero_shot,delivery_delay,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+84,zero_shot,food_quality,wrong_item,True,"{
+  ""category"": ""wrong_item""
+}",
+111,few_shot,account,wrong_item,True,"{""category"": ""wrong_item""}",
+420,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+566,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+78,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+182,few_shot,refund,refund,True,"{""category"": ""refund""}",
+285,few_shot,account,account,True,"```json
+{
+  ""category"": ""account""
+}
+```",
+11,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+470,few_shot,refund,refund,True,"{""category"": ""refund""}",
+79,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+350,few_shot,account,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+56,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+119,few_shot,account,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+110,few_shot,delivery_delay,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+589,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+370,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+235,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+31,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+213,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+185,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+87,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+3,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+588,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+536,few_shot,account,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+597,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+369,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+540,few_shot,account,account,True,"```json
+{
+  ""category"": ""account""
+}
+```",
+73,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+136,few_shot,payment_failure,payment_failure,True,"{""category"": ""payment_failure""}",
+557,few_shot,food_quality,food_quality,True,"```json
+{
+  ""category"": ""food_quality""
+}
+```",
+438,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+596,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+164,few_shot,delivery_delay,delivery_delay,True,"{""category"": ""delivery_delay""}",
+83,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+258,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+193,few_shot,delivery_delay,delivery_delay,True,"{""category"": ""delivery_delay""}",
+454,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+133,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+516,few_shot,food_quality,food_quality,True,"{""category"": ""food_quality""}",
+442,few_shot,account,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+276,few_shot,food_quality,wrong_item,True,"{""category"": ""wrong_item""}",
+365,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+30,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+507,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+571,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+25,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+183,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+474,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+105,few_shot,account,wrong_item,True,"{""category"": ""wrong_item""}",
+64,few_shot,refund,payment_failure,True,"{""category"": ""payment_failure""}",
+491,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+246,few_shot,food_quality,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+249,few_shot,food_quality,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+102,few_shot,food_quality,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+556,few_shot,food_quality,food_quality,True,"```json
+{
+  ""category"": ""food_quality""
+}
+```",
+592,few_shot,refund,refund,True,"{""category"": ""refund""}",
+357,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+210,few_shot,food_quality,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+166,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+138,few_shot,account,account,True,"```json
+{
+  ""category"": ""account""
+}
+```",
+196,few_shot,refund,refund,True,"```json
+{
+  ""category"": ""refund""
+}
+```",
+77,few_shot,food_quality,wrong_item,True,"{""category"": ""wrong_item""}",
+177,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+330,few_shot,refund,refund,True,"{""category"": ""refund""}",
+537,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+549,few_shot,wrong_item,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+71,few_shot,food_quality,food_quality,True,"```json
+{
+  ""category"": ""food_quality""
+}
+```",
+562,few_shot,delivery_delay,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+590,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+82,few_shot,food_quality,food_quality,True,"```json
+{
+  ""category"": ""food_quality""
+}
+```",
+317,few_shot,food_quality,wrong_item,True,"{""category"": ""wrong_item""}",
+305,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+7,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+424,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+375,few_shot,food_quality,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+430,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+538,few_shot,account,account,True,"```json
+{
+  ""category"": ""account""
+}
+```",
+313,few_shot,delivery_delay,payment_failure,True,"{""category"": ""payment_failure""}",
+239,few_shot,wrong_item,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+560,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+433,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+287,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+427,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+599,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+362,few_shot,account,account,True,"```json
+{
+  ""category"": ""account""
+}
+```",
+74,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+40,few_shot,account,account,True,"{""category"": ""account""}",
+156,few_shot,delivery_delay,delivery_delay,True,"{""category"": ""delivery_delay""}",
+219,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+371,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+211,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+236,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+547,few_shot,account,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+61,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+301,few_shot,payment_failure,payment_failure,True,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",
+260,few_shot,delivery_delay,payment_failure,True,"{""category"": ""payment_failure""}",
+281,few_shot,food_quality,wrong_item,True,"{""category"": ""wrong_item""}",
+229,few_shot,wrong_item,wrong_item,True,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",
+12,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+413,few_shot,delivery_delay,delivery_delay,True,"```json
+{
+  ""category"": ""delivery_delay""
+}
+```",
+84,few_shot,food_quality,food_quality,True,"```json
+{
+  ""category"": ""food_quality""
+}
+```",

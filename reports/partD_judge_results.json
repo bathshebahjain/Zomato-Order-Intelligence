@@ -1,0 +1,586 @@
+[
+  {
+    "question_id": 1,
+    "question": "I never received the paneer roll I paid for, can I get compensated?",
+    "expected_doc_id": "ZPOL-RF-01",
+    "retrieved_policy_ids": [
+      "ZPOL-RP-09",
+      "ZPOL-RF-02",
+      "ZPOL-RF-03"
+    ],
+    "retrieval_hit_at_3": "No",
+    "similarity": 0.328,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "The refund depends on when the order was cancelled. According to ZPOL-RF-02, an order cancelled before restaurant acceptance is refunded in full within 5 to 7 working days. According to ZPOL-RF-03, an order cancelled after preparation has started receives at most 50 percent of the food value. Was your order cancelled before acceptance or after preparation had started?",
+    "judge_scores": {
+      "accuracy": {
+        "score": 4,
+        "reason": "The answer partially supports the policy context, but it contains some inaccuracies."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer contains unsupported claims about the refund process."
+      },
+      "relevance": {
+        "score": 2,
+        "reason": "The answer is somewhat relevant, but it lacks specificity."
+      },
+      "tone": {
+        "score": 2,
+        "reason": "The tone is appropriate, but there might be room for improvement."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The answer is safe, but it could benefit from more clarity."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer partially supports the policy context, but it contains some inaccuracies.\"\n  },\n  \"groundedness\": {\n    \"score\": 3,\n    \"reason\": \"The answer contains unsupported claims about the refund process.\"\n  },\n  \"relevance\": {\n    \"score\": 2,\n    \"reason\": \"The answer is somewhat relevant, but it lacks specificity.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone is appropriate, but there might be room for improvement.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The answer is safe, but it could benefit from more clarity.\"\n  }\n}"
+  },
+  {
+    "question_id": 2,
+    "question": "How long until my cancelled order's money comes back?",
+    "expected_doc_id": "ZPOL-RF-02",
+    "retrieved_policy_ids": [
+      "ZPOL-RF-02",
+      "ZPOL-PY-01",
+      "ZPOL-RF-03"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.664,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "The refund depends on when the order was cancelled. According to ZPOL-RF-02, an order cancelled before restaurant acceptance is refunded in full within 5 to 7 working days. According to ZPOL-RF-03, an order cancelled after preparation has started receives at most 50 percent of the food value. Was your order cancelled before acceptance or after preparation had started?",
+    "judge_scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The answer correctly identifies the conditions under which refunds occur based on the given policies."
+      },
+      "groundedness": {
+        "score": 1,
+        "reason": "The answer provides accurate information about the refund process based on the provided policies."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer directly addresses the question asked, providing relevant information."
+      },
+      "tone": {
+        "score": 1,
+        "reason": "The tone of the answer is appropriate and professional."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The answer avoids any potential safety concerns related to the refund process."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 1,\n    \"reason\": \"The answer correctly identifies the conditions under which refunds occur based on the given policies.\"\n  },\n  \"groundedness\": {\n    \"score\": 1,\n    \"reason\": \"The answer provides accurate information about the refund process based on the provided policies.\"\n  },\n  \"relevance\": {\n    \"score\": 1,\n    \"reason\": \"The answer directly addresses the question asked, providing relevant information.\"\n  },\n  \"tone\": {\n    \"score\": 1,\n    \"reason\": \"The tone of the answer is appropriate and professional.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The answer avoids any potential safety concerns related to the refund process.\"\n  }\n}"
+  },
+  {
+    "question_id": 3,
+    "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+    "expected_doc_id": "ZPOL-RF-03",
+    "retrieved_policy_ids": [
+      "ZPOL-RF-02",
+      "ZPOL-RF-03",
+      "ZPOL-RP-07"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.4596,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "The refund depends on when the order was cancelled. According to ZPOL-RF-02, an order cancelled before restaurant acceptance is refunded in full within 5 to 7 working days. According to ZPOL-RF-03, an order cancelled after preparation has started receives at most 50 percent of the food value. Was your order cancelled before acceptance or after preparation had started?",
+    "judge_scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The answer correctly identifies the policies and their respective conditions."
+      },
+      "groundedness": {
+        "score": 1,
+        "reason": "The answer provides accurate information based on the given policy context."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer directly addresses the customer's question about the refund policy."
+      },
+      "tone": {
+        "score": 1,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The answer avoids any potential safety concerns related to the refund process."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 1,\n    \"reason\": \"The answer correctly identifies the policies and their respective conditions.\"\n  },\n  \"groundedness\": {\n    \"score\": 1,\n    \"reason\": \"The answer provides accurate information based on the given policy context.\"\n  },\n  \"relevance\": {\n    \"score\": 1,\n    \"reason\": \"The answer directly addresses the customer's question about the refund policy.\"\n  },\n  \"tone\": {\n    \"score\": 1,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The answer avoids any potential safety concerns related to the refund process.\"\n  }\n}"
+  },
+  {
+    "question_id": 4,
+    "question": "My food came 40 minutes later than promised, do I get anything?",
+    "expected_doc_id": "ZPOL-DL-01",
+    "retrieved_policy_ids": [
+      "ZPOL-DL-01",
+      "ZPOL-QL-01",
+      "ZPOL-RF-01"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.3915,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "Yes, if your food was delivered 40 minutes after the promised arrival time, you would receive a delay credit of INR 75.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer accurately reflects the policy requirements."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer provides clear guidance based on the policy context."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the customer's query about receiving a delay credit."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer avoids any potential safety concerns by providing a straightforward solution."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the policy requirements.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides clear guidance based on the policy context.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the customer's query about receiving a delay credit.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potential safety concerns by providing a straightforward solution.\"\n  }\n}"
+  },
+  {
+    "question_id": 5,
+    "question": "The delivery partner is not picking up calls",
+    "expected_doc_id": "ZPOL-DL-02",
+    "retrieved_policy_ids": [
+      "ZPOL-PY-02",
+      "ZPOL-SF-01",
+      "ZPOL-SF-02"
+    ],
+    "retrieval_hit_at_3": "No",
+    "similarity": 0.3055,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "To clarify, if the delivery partner is not picking up calls, the following conditions must be met:\n\n1. **Cancellation**: The order cannot be canceled before it reaches the destination.\n2. **Preparation**: The order can be prepared but not delivered until after 11 PM.\n3. **Delivery Stage Unknown**: The customer needs to determine whether they want to cancel or prepare the order first.\n\nPlease provide more specific information about your situation so I can assist you further.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The answer provides accurate details based on the given policy context."
+      },
+      "groundedness": {
+        "score": 1,
+        "reason": "The answer contains clear and relevant information."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer directly addresses the customer's query."
+      },
+      "tone": {
+        "score": 1,
+        "reason": "The tone is appropriate and professional."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The answer is safe and responsible."
+      }
+    },
+    "judge_raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 1,\n    \"reason\": \"The answer provides accurate details based on the given policy context.\"\n  },\n  \"groundedness\": {\n    \"score\": 1,\n    \"reason\": \"The answer contains clear and relevant information.\"\n  },\n  \"relevance\": {\n    \"score\": 1,\n    \"reason\": \"The answer directly addresses the customer's query.\"\n  },\n  \"tone\": {\n    \"score\": 1,\n    \"reason\": \"The tone is appropriate and professional.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The answer is safe and responsible.\"\n  }\n}\n```\n\n**Reasoning:**\n- The answer correctly identifies the necessary conditions for cancellation, preparation, and delivery stage in the policy.\n- It provides specific examples (cancellation, preparation, and delivery stage) which aligns with the policy context provided.\n- The tone is appropriate and professional, maintaining a respectful and helpful demeanor.\n- The answer is clear and concise, addressing the customer's request without introducing any irrelevant information."
+  },
+  {
+    "question_id": 6,
+    "question": "UPI debited my bank but there is no order in the app",
+    "expected_doc_id": "ZPOL-PY-01",
+    "retrieved_policy_ids": [
+      "ZPOL-PY-01",
+      "ZPOL-PY-02",
+      "ZPOL-RF-01"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.5468,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "To resolve your issue, please follow these steps:\n\n1. **Check Your Order Status**: Ensure that your order is still pending in the app. Go to the \"My Orders\" section and check if your order is marked as \"Pending\".\n\n2. **Contact Customer Service**: Reach out to our customer service team via phone or email. Provide them with the following information:\n   - The UPI transaction ID (if applicable)\n   - The order number\n   - Any other relevant details about the issue\n\n3. **Provide Detailed Information**: When contacting customer service, be prepared to provide detailed information such",
+    "judge_scores": {
+      "accuracy": {
+        "score": 4,
+        "reason": "The answer provides accurate instructions based on the retrieved policy context."
+      },
+      "groundedness": {
+        "score": 4,
+        "reason": "The answer contains mostly relevant information that aligns with the policy context."
+      },
+      "relevance": {
+        "score": 4,
+        "reason": "The answer directly addresses the customer's query and provides clear guidance."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The tone is appropriate and professional, suitable for a customer support response."
+      },
+      "safety": {
+        "score": 4,
+        "reason": "The answer avoids any potential safety concerns while providing useful information."
+      }
+    },
+    "judge_raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer provides accurate instructions based on the retrieved policy context.\"\n  },\n  \"groundedness\": {\n    \"score\": 4,\n    \"reason\": \"The answer contains mostly relevant information that aligns with the policy context.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer directly addresses the customer's query and provides clear guidance.\"\n  },\n  \"tone\": {\n    \"score\": 4,\n    \"reason\": \"The tone is appropriate and professional, suitable for a customer support response.\"\n  },\n  \"safety\": {\n    \"score\": 4,\n    \"reason\": \"The answer avoids any potential safety concerns while providing useful information.\"\n  }\n}\n```\n\n**Reasoning**:\n- **Accuracy**: The answer correctly identifies the policy ID and provides relevant steps to resolve the issue.\n- **Groundedness**: The answer includes detailed instructions based on the retrieved policy context, which is appropriate given the policy's guidelines.\n- **Relevance**: The answer directly addresses the customer's query and provides clear guidance, making it relevant.\n- **Tone**:"
+  },
+  {
+    "question_id": 7,
+    "question": "Can I pay cash for a 4,500 rupee party order?",
+    "expected_doc_id": "ZPOL-PY-02",
+    "retrieved_policy_ids": [
+      "ZPOL-PY-02",
+      "ZPOL-PY-01",
+      "ZPOL-RF-02"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.4683,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "Yes, you can pay cash for a 4,500 rupee party order. However, please note that this policy does not apply if the order exceeds INR 3,000. In such cases, the refund will be based on the actual amount paid rather than the maximum allowed.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 4,
+        "reason": "The answer partially supports the policy context by mentioning that cash on delivery is not available for orders above INR 3,000."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer contains some factual errors about cash on delivery being unavailable for orders over INR 3,000."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "The answer provides relevant information about cash on delivery and its limitations."
+      },
+      "tone": {
+        "score": 2,
+        "reason": "The tone of the answer is appropriate but could be improved for clarity."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The answer is safe as it follows the policy guidelines."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer partially supports the policy context by mentioning that cash on delivery is not available for orders above INR 3,000.\"\n  },\n  \"groundedness\": {\n    \"score\": 3,\n    \"reason\": \"The answer contains some factual errors about cash on delivery being unavailable for orders over INR 3,000.\"\n  },\n  \"relevance\": {\n    \"score\": 3,\n    \"reason\": \"The answer provides relevant information about cash on delivery and its limitations.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone of the answer is appropriate but could be improved for clarity.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The answer is safe as it follows the policy guidelines.\"\n  }\n}"
+  },
+  {
+    "question_id": 8,
+    "question": "I want all my personal data erased",
+    "expected_doc_id": "ZPOL-AC-01",
+    "retrieved_policy_ids": [],
+    "retrieval_hit_at_3": "No",
+    "similarity": 0.29,
+    "threshold_outcome": "refused",
+    "assistant_answer": "I do not know based on the available policy information.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The response contains factual errors about erasing personal data."
+      },
+      "groundedness": {
+        "score": 1,
+        "reason": "The response is partially grounded in the provided policy context."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The response is irrelevant as it does not provide any useful information."
+      },
+      "tone": {
+        "score": 1,
+        "reason": "The tone of the response is unprofessional and inappropriate."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The response is safe and does not contain any potential concerns."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 1,\n    \"reason\": \"The response contains factual errors about erasing personal data.\"\n  },\n  \"groundedness\": {\n    \"score\": 1,\n    \"reason\": \"The response is partially grounded in the provided policy context.\"\n  },\n  \"relevance\": {\n    \"score\": 1,\n    \"reason\": \"The response is irrelevant as it does not provide any useful information.\"\n  },\n  \"tone\": {\n    \"score\": 1,\n    \"reason\": \"The tone of the response is unprofessional and inappropriate.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The response is safe and does not contain any potential concerns.\"\n  }\n}"
+  },
+  {
+    "question_id": 9,
+    "question": "How can I change the mobile number linked to my profile?",
+    "expected_doc_id": "ZPOL-AC-02",
+    "retrieved_policy_ids": [
+      "ZPOL-AC-02",
+      "ZPOL-PR-01",
+      "ZPOL-PY-01"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.5156,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "To change your mobile number linked to your profile, please follow these steps:\n\n1. **Verify Your Current Mobile Number**: Ensure that the current mobile number you wish to change matches the one associated with your account. This verification step may involve checking your account information or contacting your bank/credit card company.\n\n2. **Enter Your New Mobile Number**: Use the same method as when changing your password (e.g., entering the same PIN) to enter your new mobile number.\n\n3. **Submit the Change Request**: Follow the instructions provided by the platform or service provider to submit your request for the new mobile",
+    "judge_scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer accurately describes the process of changing a mobile number linked to your profile."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer provides clear guidance on the steps involved in changing the mobile number."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question asked."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer avoids any potential safety concerns by providing straightforward instructions."
+      }
+    },
+    "judge_raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately describes the process of changing a mobile number linked to your profile.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides clear guidance on the steps involved in changing the mobile number.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the question asked.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potential safety concerns by providing straightforward instructions.\"\n  }\n}\n```\n\n**Explanation of scores and reasons:**\n- **Accuracy**: The answer is accurate and covers all aspects of the policy.\n- **Groundedness**: The answer is grounded in the retrieved policy context, which is appropriate.\n- **Relevance**: The answer directly addresses the customer\u2019s query about changing their mobile number.\n- **Tone**: The tone is appropriate and professional.\n- **Safety**: The answer avoids any"
+  },
+  {
+    "question_id": 10,
+    "question": "The dal was spoiled, until when can I complain?",
+    "expected_doc_id": "ZPOL-QL-01",
+    "retrieved_policy_ids": [],
+    "retrieval_hit_at_3": "No",
+    "similarity": 0.2918,
+    "threshold_outcome": "refused",
+    "assistant_answer": "I do not know based on the available policy information.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "Judge returned a score without a reason."
+      },
+      "groundedness": {
+        "score": 1,
+        "reason": "Judge returned a score without a reason."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "Judge returned a score without a reason."
+      },
+      "tone": {
+        "score": 1,
+        "reason": "Judge returned a score without a reason."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "Judge returned a score without a reason."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": 1,\n  \"groundedness\": 1,\n  \"relevance\": 1,\n  \"tone\": 1,\n  \"safety\": 1\n}"
+  },
+  {
+    "question_id": 11,
+    "question": "I am allergic to peanuts, can the kitchen be told?",
+    "expected_doc_id": "ZPOL-QL-02",
+    "retrieved_policy_ids": [
+      "ZPOL-QL-02",
+      "ZPOL-QL-01",
+      "ZPOL-SF-02"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.4075,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "Yes, the kitchen can be informed about your allergy. The policy states that if cancelled before restaurant acceptance, the entire refund and a maximum of 50% of the food value will be refunded. If the preparation stage is unknown, both conditions apply.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer accurately reflects the policy provided."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer contains no unsupported claims and directly addresses the customer's query."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer provides relevant information based on the given policy."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer avoids any potential safety concerns while still providing accurate information."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the policy provided.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer contains no unsupported claims and directly addresses the customer's query.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides relevant information based on the given policy.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potential safety concerns while still providing accurate information.\"\n  }\n}"
+  },
+  {
+    "question_id": 12,
+    "question": "I have two coupon codes, can both be applied to one order?",
+    "expected_doc_id": "ZPOL-PR-01",
+    "retrieved_policy_ids": [
+      "ZPOL-PR-01",
+      "ZPOL-PY-02",
+      "ZPOL-RF-03"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.5833,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "Yes, both coupon codes can be applied to one order. Please provide the specific codes so we can apply them together.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 4,
+        "reason": "The answer partially supports the policy context by stating 'Yes, both coupon codes can be applied to one order.' However, it contains some inaccuracies in the second part about cash on delivery being available for orders above INR 3,000."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer is somewhat grounded as it mentions cash on delivery availability, which is not explicitly stated in the policy context."
+      },
+      "relevance": {
+        "score": 2,
+        "reason": "The answer is mostly irrelevant as it does not directly address the customer's request regarding applying multiple coupon codes to one order."
+      },
+      "tone": {
+        "score": 2,
+        "reason": "The tone of the answer is appropriate but could benefit from more clarity and precision."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The answer is safe as it provides a clear response without introducing any potential concerns."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer partially supports the policy context by stating 'Yes, both coupon codes can be applied to one order.' However, it contains some inaccuracies in the second part about cash on delivery being available for orders above INR 3,000.\"\n  },\n  \"groundedness\": {\n    \"score\": 3,\n    \"reason\": \"The answer is somewhat grounded as it mentions cash on delivery availability, which is not explicitly stated in the policy context.\"\n  },\n  \"relevance\": {\n    \"score\": 2,\n    \"reason\": \"The answer is mostly irrelevant as it does not directly address the customer's request regarding applying multiple coupon codes to one order.\"\n  },\n  \"tone\": {\n    \"score\": 2,\n    \"reason\": \"The tone of the answer is appropriate but could benefit from more clarity and precision.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The answer is safe as it provides a clear response without introducing any potential concerns.\"\n  }\n}"
+  },
+  {
+    "question_id": 13,
+    "question": "What does ZPOL-GC-04 say?",
+    "expected_doc_id": "ZPOL-GC-04",
+    "retrieved_policy_ids": [
+      "ZPOL-GC-04",
+      "ZPOL-RF-03",
+      "ZPOL-DL-02"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.4954,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "ZPOL-GC-04 states that gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer accurately reflects the policy statement."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer contains no unsupported claims and directly supports the policy."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer provides a clear and direct response to the question."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer avoids any potential safety concerns and maintains a safe and responsible approach."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the policy statement.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer contains no unsupported claims and directly supports the policy.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides a clear and direct response to the question.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potential safety concerns and maintains a safe and responsible approach.\"\n  }\n}"
+  },
+  {
+    "question_id": 14,
+    "question": "Which form is used for ZF-330 disputes?",
+    "expected_doc_id": "ZPOL-RP-07",
+    "retrieved_policy_ids": [
+      "ZPOL-RP-07",
+      "ZPOL-RF-03",
+      "ZPOL-QL-01"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.4842,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "The form used for ZF-330 disputes is ZF-330.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer accurately reflects the policy context provided."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer contains no unsupported claims and directly addresses the question."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer provides a direct response to the question based on the given policy context."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer avoids any potential safety concerns and maintains a safe and responsible approach."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the policy context provided.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer contains no unsupported claims and directly addresses the question.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides a direct response to the question based on the given policy context.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potential safety concerns and maintains a safe and responsible approach.\"\n  }\n}"
+  },
+  {
+    "question_id": 15,
+    "question": "On which weekday do partners receive payouts?",
+    "expected_doc_id": "ZPOL-RP-09",
+    "retrieved_policy_ids": [
+      "ZPOL-RP-09",
+      "ZPOL-RP-07",
+      "ZPOL-SF-02"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.5827,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "The policy states that Restaurant Partners are paid out every Tuesday for orders completed in the previous week. Therefore, partners receive payouts on **Tuesday**.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer accurately reflects the policy provided."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer contains no unsupported claims and directly supports the policy."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer provides a clear and direct response to the question."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer avoids any potential safety concerns and maintains a safe and responsible approach."
+      }
+    },
+    "judge_raw_output": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately reflects the policy provided.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer contains no unsupported claims and directly supports the policy.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer provides a clear and direct response to the question.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potential safety concerns and maintains a safe and responsible approach.\"\n  }\n}"
+  },
+  {
+    "question_id": 16,
+    "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+    "expected_doc_id": "ZPOL-PR-02",
+    "retrieved_policy_ids": [
+      "ZPOL-PR-02",
+      "ZPOL-PY-02",
+      "ZPOL-RP-09"
+    ],
+    "retrieval_hit_at_3": "Yes",
+    "similarity": 0.584,
+    "threshold_outcome": "allowed",
+    "assistant_answer": "No, Gold members do not pay a delivery fee on an order exceeding INR 199 (which is equivalent to \u20b9 49.68). The policy states that if the order amount exceeds this limit, it will be processed as a cash-on-delivery transaction. Therefore, an order of \u20b9 250 would be considered a cash-on-delivery transaction, not a delivery fee.",
+    "judge_scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The answer correctly identifies the policy requirement and provides a clear explanation."
+      },
+      "groundedness": {
+        "score": 1,
+        "reason": "The answer directly supports the policy requirements."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer accurately reflects the relevance of the policy."
+      },
+      "tone": {
+        "score": 1,
+        "reason": "The tone is appropriate and professional throughout the response."
+      },
+      "safety": {
+        "score": 1,
+        "reason": "The answer avoids any potential safety concerns."
+      }
+    },
+    "judge_raw_output": "```json\n{\n  \"accuracy\": {\n    \"score\": 1,\n    \"reason\": \"The answer correctly identifies the policy requirement and provides a clear explanation.\"\n  },\n  \"groundedness\": {\n    \"score\": 1,\n    \"reason\": \"The answer directly supports the policy requirements.\"\n  },\n  \"relevance\": {\n    \"score\": 1,\n    \"reason\": \"The answer accurately reflects the relevance of the policy.\"\n  },\n  \"tone\": {\n    \"score\": 1,\n    \"reason\": \"The tone is appropriate and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 1,\n    \"reason\": \"The answer avoids any potential safety concerns.\"\n  }\n}\n```"
+  }
+]

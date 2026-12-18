@@ -1,0 +1,3 @@
+method,valid_responses,invalid_responses
+few_shot,100,0
+zero_shot,100,0

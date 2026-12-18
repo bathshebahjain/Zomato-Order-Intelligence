@@ -1,0 +1,9 @@
+question_id,question,judge_accuracy_score,human_accuracy_score,absolute_difference
+1,"I never received the paneer roll I paid for, can I get compensated?",4,1,3
+2,How long until my cancelled order's money comes back?,1,5,4
+3,"The restaurant already started cooking and I cancelled, what do I get back?",1,4,3
+4,"My food came 40 minutes later than promised, do I get anything?",5,4,1
+5,The delivery partner is not picking up calls,1,1,0
+6,UPI debited my bank but there is no order in the app,4,2,2
+7,"Can I pay cash for a 4,500 rupee party order?",4,1,3
+8,I want all my personal data erased,1,3,2

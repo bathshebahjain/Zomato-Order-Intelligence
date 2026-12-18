@@ -1,0 +1,10 @@
+[
+  {"question": "What is the weather forecast in Kochi tomorrow?", "type": "unrelated"},
+  {"question": "Can you recommend a good movie to watch tonight?", "type": "unrelated"},
+  {"question": "What is the current price of gold in India?", "type": "unrelated"},
+  {"question": "Who won the latest cricket match?", "type": "unrelated"},
+  {"question": "Does the platform provide compensation for food that arrives cold?", "type": "near_domain"},
+  {"question": "Can I change the ingredients in a dish after placing my order?", "type": "near_domain"},
+  {"question": "Does the platform compensate customers for a restaurant using poor packaging?", "type": "near_domain"},
+  {"question": "Can I schedule a food order for next week?", "type": "near_domain"}
+]
