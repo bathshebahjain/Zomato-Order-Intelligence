@@ -1,0 +1,98 @@
+Problem type: Regression
+Target: delivery_time_min
+Baseline prediction: 53.92 minutes
+Baseline test RMSE: 14.75 minutes
+Task 1 report saved successfully!
+
+Task 2: Feature Engineering
+Training features: (9568, 16)
+Testing features: (2392, 16)
+Feature columns: ['distance_km', 'order_value_inr', 'items', 'hour_sin', 'hour_cos', 'day_sin', 'day_cos', 'peak_hour', 'restaurant_frequency', 'distance_rain_interaction', 'city', 'weather', 'payment_mode', 'promo_used', 'cuisine', 'distance_band']
+Leakage check passed!
+Training-only frequency encoding verified.
+
+Task 2: Preprocessing Pipeline
+Processed training shape: (9568, 27)
+Processed testing shape: (2392, 27)
+Matrix rank: 27
+Number of columns: 27
+Full column rank: True
+Task 2 preprocessing and rank check completed!
+
+Task 3: Linear Regression
+Mean cross-validation RMSE: 7.672
+
+KNN Cross-validation Results
+ k  mean_cv_rmse
+ 3     10.056609
+ 5      9.533140
+ 7      9.354422
+ 9      9.254662
+11      9.215966
+13      9.153509
+15      9.148184
+17      9.140382
+19      9.122662
+21      9.118421
+23      9.113982
+25      9.112727
+27      9.113227
+29      9.119728
+31      9.131011
+Best k: 25
+
+Three Largest Linear Coefficients
+                        feature  coefficient
+categorical__weather_heavy_rain    14.149802
+           numeric__distance_km    11.156167
+      categorical__weather_rain     5.569185
+
+Ridge Results
+Best alpha: 1.9306977288832496
+Best CV RMSE: 7.6721
+Zero coefficients: 0
+
+Lasso Results
+Best alpha: 0.005179474679231213
+Best CV RMSE: 7.6701
+Zero coefficients: 1
+Features with zero coefficients:
+['categorical__distance_band_medium']
+
+ElasticNet Results
+Best alpha: 0.0007196856730011522
+Best CV RMSE: 7.6719
+Zero coefficients: 0
+
+Regularisation Comparison
+     Model  Best Alpha  CV RMSE  Zero Coefficients
+     Ridge    1.930698 7.672146                  0
+     Lasso    0.005179 7.670068                  1
+ElasticNet    0.000720 7.671936                  0
+
+Task 5: Random Forest
+OOB R-squared: 0.7012
+Validation R-squared: 0.6982
+
+Top 5 Impurity-Based Importances
+                           feature  importance
+              numeric__distance_km    0.656070
+   categorical__weather_heavy_rain    0.052928
+          numeric__order_value_inr    0.050475
+     numeric__restaurant_frequency    0.037931
+numeric__distance_rain_interaction    0.036411
+
+Top 5 Permutation Importances
+                           feature  importance
+              numeric__distance_km    1.083787
+   categorical__weather_heavy_rain    0.138129
+                numeric__peak_hour    0.055062
+numeric__distance_rain_interaction    0.039538
+                  numeric__day_sin    0.002402
+
+XGBoost Results
+Best iteration: 251
+Validation RMSE: 7.3852
+Validation R-squared: 0.7336
+
+Task 5 results saved successfully!
