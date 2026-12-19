@@ -1,0 +1,10 @@
+feature,type,psi,drift_status
+items,numeric,0.000743791914791719,No significant drift
+order_value_inr,numeric,0.0016764768022166237,No significant drift
+distance_km,numeric,0.003281033076164166,No significant drift
+prep_time_min,numeric,0.00379263923366846,No significant drift
+rider_load,numeric,0.0010699072766970643,No significant drift
+city,categorical,0.002263962115720812,No significant drift
+weather,categorical,0.000600858305358197,No significant drift
+payment_mode,categorical,0.001161150176586235,No significant drift
+promo_used,categorical,0.00030773967067813696,No significant drift

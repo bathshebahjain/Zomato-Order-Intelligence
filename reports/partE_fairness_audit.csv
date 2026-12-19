@@ -1,0 +1,11 @@
+group_type,group,sample_count,actual_cancellation_rate,predicted_cancellation_rate,accuracy,precision,recall,false_positive_rate,true_positives,false_positives,true_negatives,false_negatives
+overall,all_test_orders,2392,0.0656,0.8131,0.245,0.0761,0.9427,0.804,148,1797,438,9
+city,Bengaluru,518,0.0637,0.8359,0.2162,0.0693,0.9091,0.8309,30,403,82,3
+city,Delhi,450,0.0556,0.7467,0.3,0.0685,0.92,0.7365,23,313,112,2
+city,Hyderabad,426,0.0681,0.7793,0.284,0.0843,0.9655,0.7657,28,304,93,1
+city,Mumbai,525,0.0552,0.8552,0.1962,0.0624,0.9655,0.8488,28,421,75,1
+city,Pune,473,0.0867,0.8351,0.2431,0.0987,0.9512,0.8241,39,356,76,2
+payment_mode,card,466,0.0494,0.7811,0.2597,0.0577,0.913,0.7743,21,343,100,2
+payment_mode,cod,482,0.1307,0.9564,0.1701,0.1345,0.9841,0.9523,62,399,20,1
+payment_mode,upi,1227,0.0505,0.7971,0.2453,0.0583,0.9194,0.7906,57,921,244,5
+payment_mode,wallet,217,0.0415,0.6544,0.3779,0.0563,0.8889,0.6442,8,134,74,1

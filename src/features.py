@@ -1,6 +1,7 @@
 
 import pandas as pd
 import numpy as np
+from sklearn.base import BaseEstimator, TransformerMixin
 
 
 def build_features(df, freq_counts):
@@ -74,3 +75,12 @@ def build_features(df, freq_counts):
     ].copy()
 
     return features
+
+class FeatureBuilder(BaseEstimator, TransformerMixin):
+
+    def fit(self, X, y=None):
+        self.freq_counts_ = X["restaurant_id"].value_counts()
+        return self
+
+    def transform(self, X):
+        return build_features(X, self.freq_counts_)
